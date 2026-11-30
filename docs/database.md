@@ -52,7 +52,7 @@ In MongoDB Atlas → Browse Collections → `users`, set the person's `role` to 
 3. Bucket → Settings → CORS policy, so the dashboard can upload directly:
 
 ```json
-[{ "AllowedOrigins": ["https://ecl-project.vercel.app", "http://localhost:3000"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["content-type"], "MaxAgeSeconds": 3600 }]
+[{ "AllowedOrigins": ["https://ekoclublouisiana.org", "https://www.ekoclublouisiana.org", "https://ecl-project.vercel.app", "http://localhost:3000"], "AllowedMethods": ["PUT"], "AllowedHeaders": ["content-type"], "MaxAgeSeconds": 3600 }]
 ```
 
 ## Setting up a new database

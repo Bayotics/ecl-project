@@ -123,7 +123,7 @@ export default async function HomePage() {
           invitation={contactBand.invitation}
           contact={contactBand.contact}
           newsletter={contactBand.newsletter}
-          details={managed ? {email:managed.email,phone:{display:managed.phone,tel:managed.phone.replace(/[^+0-9]/g,"")},location:managed.address,streetAddress:managed.address} : settings.contact}
+          details={managed ? {email:managed.email,phone:{display:managed.phone,tel:managed.phone.replace(/[^+0-9]/g,"")}} : settings.contact}
         />
       </Suspense>
     </>

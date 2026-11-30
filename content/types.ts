@@ -159,7 +159,10 @@ export interface SiteSettings extends RecordMeta {
   locale: string;
   legalLine: string;
   contact: {
+    /** General enquiries. */
     email: string;
+    /** Membership applications and questions. */
+    membershipEmail: string;
     phone: { display: string; tel: string };
     /** Public location line. A street address is withheld until confirmed. */
     location: string;

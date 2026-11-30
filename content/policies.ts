@@ -29,6 +29,7 @@ interface Services {
   store: string | null;
   donations: boolean;
   analytics: string | null;
+  captcha: boolean;
 }
 
 const active = (on: boolean) => (on ? "" : " This form is not yet connected on this website, so it does not currently send anything.");
@@ -48,7 +49,7 @@ export function privacySections(services: Services): PolicySection[] {
       list: [
         `Contact form: your name, email, topic and message, so the club can reply.${active(services.forms.contact)}`,
         `Newsletter: your email, optional name and your consent, so the club can send you updates. You can unsubscribe at any time.${active(services.forms.newsletter)}`,
-        `Membership request: your name and email, and optionally your phone, city, interests and a message, so the club can follow up. Sending it is a request, not membership.${active(services.forms.membership)}`,
+        `Membership application: your name, email and optional phone, and the signed application form you upload (with the details it asks for, such as your address and date of birth), so the club can review your application. Sending it is an application, not membership.${active(services.forms.membership)}`,
         `Volunteer form: your name and email, and optionally your phone, interests, availability and a message, so the club can contact you about volunteering.${active(services.forms.volunteer)}`,
         `Event RSVP: your name, email and the number attending, so the club can plan the event.${active(services.forms.rsvp)}`,
       ],
@@ -56,7 +57,7 @@ export function privacySections(services: Services): PolicySection[] {
     {
       heading: "Where it goes",
       paragraphs: [
-        "Form submissions are passed straight to the service the club uses to receive them (for example its email or spreadsheet service). The website itself does not keep a copy, and submissions are never published or included in the site's search.",
+        "Form submissions are passed straight to the service the club uses to receive them (for example its email or spreadsheet service). Membership applications, with the uploaded form attached, are emailed to the club officers who handle membership. The website itself does not keep a copy, and submissions are never published or included in the site's search.",
         services.store
           ? "To run RSVPs and donations safely, the website keeps a few technical records without your name or message: RSVP counts, a one-way scrambled code of the email address used for an RSVP (to prevent duplicates), donation status (amount and whether it was paid), and short-lived counters of requests per network address to block abuse."
           : "The website does not currently keep any records of its own.",
@@ -70,6 +71,16 @@ export function privacySections(services: Services): PolicySection[] {
           ]
         : ["Online donations are not currently enabled on this website."],
     },
+    ...(services.captcha
+      ? [
+          {
+            heading: "Spam protection",
+            paragraphs: [
+              "The membership application form uses Google reCAPTCHA to check that applications are sent by a person and not an automated program. It loads only on the Join page. Google receives information about your device and how you use that page, under the Google Privacy Policy and Terms of Service.",
+            ],
+          },
+        ]
+      : []),
     {
       heading: "Analytics",
       paragraphs: services.analytics
@@ -105,6 +116,9 @@ export function cookieSections(services: Services): PolicySection[] {
         services.donations
           ? "When you choose to donate, you move to Stripe's secure checkout page, which sets the cookies it needs for payment and fraud prevention under Stripe's own cookie policy."
           : "Online donations are not currently enabled, so no payment provider is involved.",
+        ...(services.captcha
+          ? ["The Join page loads Google reCAPTCHA to protect the membership application form from spam. Google may set the cookies it needs for this security check, under its own policies. It does not load on any other page."]
+          : []),
         "Share links open the chosen site (for example Facebook or WhatsApp) only when you click them; nothing from those sites loads before then.",
       ],
     },

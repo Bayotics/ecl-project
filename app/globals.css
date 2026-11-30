@@ -1,3 +1,9 @@
 @import "../styles/fonts.css";
 @import "../styles/tokens.css";
 @import "../styles/base.css";
+
+/* reCAPTCHA v3 badge: hidden because the membership form shows Google's required notice instead, and
+   the floating badge would sit under the cookie notice. */
+.grecaptcha-badge {
+  visibility: hidden;
+}

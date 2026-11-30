@@ -5,6 +5,8 @@ import { createHmac, randomUUID } from "node:crypto";
 import { database, isDatabaseConfigured } from "@/lib/db/mongo";
 
 /**
+ * Membership applications are emailed instead (lib/server/membership-mail.ts).
+ *
  * Hands a validated submission to the club's configured form service (a webhook: e.g. a form-to-email
  * service, Google Apps Script writing to a sheet, Zapier/Make, or a CRM). The site treats a 2xx answer
  * as the service's acknowledgement that the submission is stored; nothing else counts as success.
@@ -15,12 +17,11 @@ import { database, isDatabaseConfigured } from "@/lib/db/mongo";
  * `FORMS_WEBHOOK_SECRET` is set, the body is signed (`X-ECL-Signature: sha256=<hex HMAC>`) so the
  * receiver can reject forged requests.
  */
-export type FormKind = "contact" | "newsletter" | "membership" | "volunteer" | "rsvp";
+export type FormKind = "contact" | "newsletter" | "volunteer" | "rsvp";
 
 const ENV: Record<FormKind, string> = {
   contact: "CONTACT_WEBHOOK_URL",
   newsletter: "NEWSLETTER_WEBHOOK_URL",
-  membership: "MEMBERSHIP_WEBHOOK_URL",
   volunteer: "VOLUNTEER_WEBHOOK_URL",
   rsvp: "RSVP_WEBHOOK_URL",
 };

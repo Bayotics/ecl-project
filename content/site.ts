@@ -13,8 +13,9 @@ export const settings: SiteSettings = {
   locale: "en_US",
   legalLine: "A nonprofit sociocultural community based in Baton Rouge, Louisiana.",
   contact: {
-    // Published address as given; do not "correct" it to the .org domain.
-    email: "info@ekoclublouisiana.com",
+    // The club's mailboxes on its own domain (Namecheap Private Email).
+    email: "contact@ekoclublouisiana.org",
+    membershipEmail: "membership@ekoclublouisiana.org",
     phone: { display: "(225) 932-9150", tel: "+12259329150" },
     location: "Baton Rouge, Louisiana",
     // Two different street addresses have been published; withheld until the club confirms one.
@@ -26,7 +27,6 @@ export const settings: SiteSettings = {
       verified: false,
       notes: [
         "Street address unresolved: the contact page lists 17669 Willow Trail Drive, Baton Rouge, LA 70817; the old footer lists 7240 Renoir Ave, Baton Rouge, Louisiana 70806. Show 'Baton Rouge, Louisiana' until confirmed.",
-        "Email is info@ekoclublouisiana.com (note .com) while the site is ekoclublouisiana.org. Confirm the inbox is live; do not change it automatically.",
       ],
     },
   ),

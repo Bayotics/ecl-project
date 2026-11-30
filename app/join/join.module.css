@@ -1,0 +1,50 @@
+/* /join: numbered steps and the dues printed on the application form. */
+
+.steps {
+  display: grid;
+  width: 100%;
+  max-width: var(--measure-wide);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.step {
+  display: flex;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: var(--hairline) solid var(--color-line);
+  color: var(--color-ink);
+}
+
+.dues {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.duesTitle {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.duesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.duesList div {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.duesList dt {
+  color: var(--color-ink-soft);
+}
+
+.duesList dd {
+  color: var(--color-ink);
+  font-weight: var(--fw-label);
+}

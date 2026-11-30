@@ -259,7 +259,7 @@ Every record extends `RecordMeta { status, provenance, review }`. Only `publishe
 ### C6. Factual review flags (internal; `content/review.ts → factualFlags`)
 
 - Street address unresolved: 17669 Willow Trail Drive, Baton Rouge, LA 70817 (contact page) versus 7240 Renoir Ave, Baton Rouge, Louisiana 70806 (old footer). The site shows **Baton Rouge, Louisiana** only.
-- Phone **(225) 932-9150** and email **info@ekoclublouisiana.com** are used as published. The .com is not changed to .org.
+- Phone **(225) 932-9150** as published. Email: **contact@ekoclublouisiana.org** for general enquiries and **membership@ekoclublouisiana.org** for membership.
 - Not used: "20 years", "over 1000 members", and the original Eko Club's 1974 founding / May 1975 launch as a Louisiana date.
 - The 2021 convention is historical and is never presented as upcoming.
 - Not invented: officers, financial reports, testimonials, social URLs, future events, tax recognition, impact totals. The corresponding records are empty, and their pages show a polite "on its way" note.

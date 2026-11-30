@@ -313,3 +313,115 @@ select.input {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ── File upload (membership application) ──────────────────────── */
+
+.dropzone {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: var(--hairline) dashed var(--color-line-strong);
+  background: var(--color-paper);
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.dropzone[data-dragging] {
+  border-color: var(--color-ink);
+  background: var(--color-paper-raised);
+}
+
+.field[data-invalid] .dropzone {
+  border-color: var(--color-danger);
+}
+
+/* The real input stays focusable and is announced; its label is the visible button. */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choose {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  padding: 0 var(--space-4);
+  border: var(--hairline) solid var(--color-line-strong);
+  color: var(--color-ink);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.choose:hover {
+  border-color: var(--color-ink);
+}
+
+.fileInput:focus-visible + .choose {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.fileInput:disabled + .choose {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hint,
+.legal {
+  font-size: var(--fs-small);
+  color: var(--color-ink-muted);
+}
+
+.legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.files {
+  display: grid;
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.fileRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--control-size);
+  border-bottom: var(--hairline) solid var(--color-line);
+  font-size: var(--fs-small);
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+.fileSize,
+.fileTotal {
+  color: var(--color-ink-muted);
+  font-size: var(--fs-small);
+}
+
+.fileTotal {
+  padding-top: var(--space-2);
+}
+
+.remove {
+  min-height: var(--touch);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--color-ink-soft);
+}

@@ -39,7 +39,7 @@ export function validateNewsletter(input: { email?: unknown; name?: unknown; con
 
 /* ── Membership, volunteering and RSVP (Prompt 9) ───────────────────── */
 
-export type MembershipErrors = Partial<Record<"name" | "email" | "phone" | "city" | "interests" | "message" | "acknowledge", string>>;
+export type MembershipErrors = Partial<Record<"name" | "email" | "phone" | "files" | "confirm", string>>;
 export type VolunteerErrors = Partial<Record<"name" | "email" | "phone" | "interests" | "availability" | "message" | "consent", string>>;
 export type RsvpErrors = Partial<Record<"name" | "email" | "party", string>>;
 
@@ -71,22 +71,14 @@ export interface MembershipInput {
   name?: unknown;
   email?: unknown;
   phone?: unknown;
-  city?: unknown;
-  interests?: unknown;
-  message?: unknown;
-  acknowledge?: unknown;
+  confirm?: unknown;
 }
 
-export function validateMembership(input: MembershipInput, allowedInterests: readonly string[]): MembershipErrors {
+/** The details sent with an uploaded membership form (the files are checked separately). */
+export function validateMembership(input: MembershipInput): MembershipErrors {
   const errors: MembershipErrors = {};
   checkPerson(input, errors);
-  const city = checkOptionalText(input.city, 100);
-  if (city) errors.city = city;
-  const interests = checkInterests(input.interests, allowedInterests);
-  if (interests) errors.interests = interests;
-  const message = checkOptionalText(input.message, 1000);
-  if (message) errors.message = message;
-  if (input.acknowledge !== true) errors.acknowledge = "Please confirm you have read this before sending.";
+  if (input.confirm !== true) errors.confirm = "Please confirm the form is filled in and signed.";
   return errors;
 }
 

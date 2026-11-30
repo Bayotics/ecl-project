@@ -1,22 +1,27 @@
 import { causes } from "./causes";
 import { published } from "./meta";
 
-/** Interest options for the join and volunteer forms: the six published mission areas. */
+/** Interest options for the volunteer form: the published mission areas. */
 export const programInterests = () => published(causes).map((cause) => ({ id: cause.slug, label: cause.title }));
 
 export const volunteerInterests = () => [...programInterests(), { id: "events", label: "Club events" }];
 
-/**
- * Copy for the join and volunteer pages. Deliberately states no fees, dues, eligibility rules or
- * acceptance criteria: those come from the club.
- */
+/** Copy for the join page. Dues are as printed on the club's membership application form. */
 export const joinCopy = {
   intro:
-    "Eko Club Louisiana brings together the sons, daughters and friends of Lagos in Louisiana. Tell us a little about yourself and a member of the club will be in touch about membership.",
+    "Eko Club Louisiana brings together the sons, daughters and friends of Lagos in Louisiana. To apply for membership, download the application form, fill it in, sign it and upload it here.",
+  steps: [
+    "Download the membership application form (PDF).",
+    "Print it, fill it in and sign it. You can also fill it in on your device and add your signature.",
+    "Scan or photograph the signed pages, or save them as a PDF, and upload them below.",
+  ],
+  dues: [
+    { label: "Individual", amount: "$300" },
+    { label: "Family", amount: "$500" },
+  ],
   notice:
-    "Sending this form is a request to join, not confirmation of membership. The club will contact you about the next steps.",
-  acknowledge:
-    "I understand this is a request to join, not confirmation of membership, and agree that the club may contact me about it.",
+    "Sending your form is an application, not confirmation of membership. The club will review it and contact you about the next steps.",
+  confirm: "I have filled in and signed the application form I am uploading.",
 };
 
 export const volunteerCopy = {

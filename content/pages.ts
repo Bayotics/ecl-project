@@ -70,7 +70,7 @@ export const pages = {
     href: "/join",
     label: "Membership",
     title: "Become a member",
-    description: "Ask to join Eko Club Louisiana.",
+    description: "Apply to join Eko Club Louisiana: download the membership form, sign it and upload it.",
   },
   volunteer: {
     href: "/volunteer",

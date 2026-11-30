@@ -25,7 +25,7 @@ export default function GetInvolvedPage() {
       />
       <PageSection id="membership" title="Become a member">
         <p>{joinCopy.intro}</p>
-        <ActionRow actions={[{ label: "Ask to join", href: pages.join.href, primary: true }]} />
+        <ActionRow actions={[{ label: "Apply for membership", href: pages.join.href, primary: true }]} />
       </PageSection>
       <PageSection id="volunteer" title="Volunteer" tone="mist">
         <p>{volunteerCopy.intro}</p>

@@ -32,7 +32,7 @@ const settings = {
   mission_summary: "Eko Club Louisiana brings together the sons, daughters and friends of Lagos to strengthen community, preserve cultural heritage and support humanitarian service.",
   address: "Baton Rouge, Louisiana",
   phone: "(225) 932-9150",
-  email: "info@ekoclublouisiana.com",
+  email: "contact@ekoclublouisiana.org",
   donation_url: "", facebook_url: "", instagram_url: "", youtube_url: "",
   updated_at: now,
 };

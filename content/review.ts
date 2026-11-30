@@ -28,8 +28,8 @@ export const factualFlags = [
   { topic: "Phone", finding: "Published phone: (225) 932-9150.", rule: "Use as published." },
   {
     topic: "Email",
-    finding: "Published email: info@ekoclublouisiana.com (.com, while the site is .org).",
-    rule: "Use as published; do not change it to .org automatically.",
+    finding: "The club's mailboxes on ekoclublouisiana.org: contact@ (general enquiries; info@ forwards to it), membership@ (applications and questions) and management@ (website account emails; admin@ and administration@ forward to it).",
+    rule: "Show contact@ for general enquiries and membership@ on the Join page.",
   },
   {
     topic: "Age and size",
