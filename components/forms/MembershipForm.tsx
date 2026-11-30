@@ -95,6 +95,7 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState("");
   const [sentName, setSentName] = useState("");
+  const [confirmedTo, setConfirmedTo] = useState("");
 
   // Google's script loads only on this page, once the form is on screen.
   useEffect(() => {
@@ -189,9 +190,10 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
 
     try {
       const response = await fetch("/api/membership", { method: "POST", body });
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: Errors };
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; confirmed?: boolean; error?: string; errors?: Errors };
       if (response.ok && result.ok) {
         setSentName(fields.name.split(/\s+/)[0] ?? "");
+        setConfirmedTo(result.confirmed ? fields.email : "");
         setStatus("success");
         track("Membership application");
       } else if (result.errors && (response.status === 400 || response.status === 413)) {
@@ -222,6 +224,7 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
           Thank you{sentName ? `, ${sentName}` : ""}. Your signed form has been sent to the club. A member of the club will
           contact you about the next steps; this is not yet confirmation of membership.
         </p>
+        {confirmedTo && <p>We have also emailed a confirmation to {confirmedTo}.</p>}
       </div>
     );
   }

@@ -40,17 +40,6 @@ export default function JoinPage() {
             </a>
           </li>
         </ul>
-        <div className={join.dues}>
-          <p className={join.duesTitle}>Annual membership dues</p>
-          <dl className={join.duesList}>
-            {joinCopy.dues.map((due) => (
-              <div key={due.label}>
-                <dt>{due.label}</dt>
-                <dd>{due.amount}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </PageSection>
       <PageSection id="upload" title="Upload your form" tone="mist">
         <p className={styles.notice}>{joinCopy.notice}</p>

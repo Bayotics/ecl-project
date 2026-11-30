@@ -1,7 +1,7 @@
 import { validateMembership } from "@/lib/forms";
 import { MAX_FILES, MAX_TOTAL_BYTES, sniffFile } from "@/lib/membership-upload";
 import { clientIp, clean, isCrossSite, json } from "@/lib/server/http";
-import { isMembershipMailConfigured, sendMembershipApplication } from "@/lib/server/membership-mail";
+import { isMembershipMailConfigured, sendMembershipApplication, sendMembershipConfirmation } from "@/lib/server/membership-mail";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { isCaptchaConfigured, isCaptchaRequired, verifyCaptcha } from "@/lib/server/recaptcha";
 
@@ -26,7 +26,8 @@ const slug = (text: string) =>
 /**
  * Membership application (/join): the applicant's name, email, optional phone and the signed form
  * (1 to 3 files: PDF, Word, or photos of the pages). After a reCAPTCHA v3 check, it is emailed with the
- * files attached to the club's membership recipients. Nothing is stored on the website.
+ * files attached to the club's membership recipients, and the applicant gets an email confirming it
+ * arrived. Nothing is stored on the website.
  */
 export async function POST(request: Request) {
   if (isCrossSite(request)) return json({ ok: false, error: "forbidden" }, 403);
@@ -94,5 +95,14 @@ export async function POST(request: Request) {
     console.error("Membership application email failed:", error instanceof Error ? error.message : error);
     return json({ ok: false, error: "upstream_error" }, 502);
   }
-  return json({ ok: true });
+
+  // The application has reached the club, so a failed confirmation is logged, not reported as a failure.
+  let confirmed = true;
+  try {
+    await sendMembershipConfirmation({ name: fields.name, email: fields.email });
+  } catch (error) {
+    confirmed = false;
+    console.error("Membership confirmation email failed:", error instanceof Error ? error.message : error);
+  }
+  return json({ ok: true, confirmed });
 }

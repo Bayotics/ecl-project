@@ -57,7 +57,7 @@ export function privacySections(services: Services): PolicySection[] {
     {
       heading: "Where it goes",
       paragraphs: [
-        "Form submissions are passed straight to the service the club uses to receive them (for example its email or spreadsheet service). Membership applications, with the uploaded form attached, are emailed to the club officers who handle membership. The website itself does not keep a copy, and submissions are never published or included in the site's search.",
+        "Form submissions are passed straight to the service the club uses to receive them (for example its email or spreadsheet service). Membership applications, with the uploaded form attached, are emailed to the club officers who handle membership, and the applicant is sent an email confirming the application arrived. The website itself does not keep a copy, and submissions are never published or included in the site's search.",
         services.store
           ? "To run RSVPs and donations safely, the website keeps a few technical records without your name or message: RSVP counts, a one-way scrambled code of the email address used for an RSVP (to prevent duplicates), donation status (amount and whether it was paid), and short-lived counters of requests per network address to block abuse."
           : "The website does not currently keep any records of its own.",

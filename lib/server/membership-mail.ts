@@ -51,3 +51,32 @@ export async function sendMembershipApplication(application: MembershipApplicati
     attachments: files,
   });
 }
+
+/**
+ * Lets the applicant know their application arrived and is being reviewed. Sent from the membership
+ * mailbox, so a reply reaches the club. The form itself is not attached.
+ */
+export async function sendMembershipConfirmation({ name, email }: { name: string; email: string }) {
+  const firstName = name.split(/\s+/)[0] ?? "";
+  const { membershipEmail, phone } = settings.contact;
+  const text = [
+    `Dear ${firstName || "applicant"},`,
+    "",
+    "Thank you for applying to join Eko Club Louisiana. We have received your membership application and signed form, and the club is now reviewing it.",
+    "",
+    "Please note that this email confirms we received your application; it is not yet confirmation of membership. A member of the club will contact you about the next steps.",
+    "",
+    `If you have any questions, reply to this email, write to ${membershipEmail} or call ${phone.display}.`,
+    "",
+    "Eko Club Louisiana",
+    settings.url,
+  ].join("\n");
+
+  await sendridge({
+    from: membershipEmail,
+    fromName: "Eko Club Louisiana Membership",
+    to: email,
+    subject: "We received your membership application",
+    text,
+  });
+}
