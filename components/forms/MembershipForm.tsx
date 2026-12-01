@@ -1,22 +1,15 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
 
 import { track } from "@/lib/analytics";
 import { validateMembership } from "@/lib/forms";
 import { ACCEPT, MAX_FILES, MAX_TOTAL_BYTES, formatBytes, looksAccepted } from "@/lib/membership-upload";
+import { captchaToken, useRecaptcha } from "@/lib/recaptcha-client";
 
 import { Check, Field, FormStatus, Honeypot } from "./Field";
+import { RecaptchaNotice } from "./RecaptchaNotice";
 import styles from "./forms.module.css";
-
-declare global {
-  interface Window {
-    grecaptcha?: {
-      ready(callback: () => void): void;
-      execute(siteKey: string, options: { action: string }): Promise<string>;
-    };
-  }
-}
 
 interface MembershipFormProps {
   /** reCAPTCHA v3 site key; without one (local development) no check runs. */
@@ -62,17 +55,6 @@ async function shrinkPhoto(file: File): Promise<File> {
   }
 }
 
-/** Waits for Google's script (loaded when the form appears), then gets a token for this submission. */
-async function captchaToken(siteKey: string): Promise<string> {
-  for (let waited = 0; !window.grecaptcha?.execute; waited += 200) {
-    if (waited >= 10000) throw new Error("reCAPTCHA did not load");
-    await new Promise((resolve) => setTimeout(resolve, 200));
-  }
-  const recaptcha = window.grecaptcha;
-  await new Promise<void>((resolve) => recaptcha.ready(resolve));
-  return recaptcha.execute(siteKey, { action: RECAPTCHA_ACTION });
-}
-
 function fileErrors(files: Picked[]): string | undefined {
   if (!files.length) return "Add your signed application form.";
   if (files.length > MAX_FILES) return `Add up to ${MAX_FILES} files.`;
@@ -97,15 +79,7 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
   const [sentName, setSentName] = useState("");
   const [confirmedTo, setConfirmedTo] = useState("");
 
-  // Google's script loads only on this page, once the form is on screen.
-  useEffect(() => {
-    if (!siteKey || document.querySelector("script[data-recaptcha]")) return;
-    const script = document.createElement("script");
-    script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
-    script.async = true;
-    script.dataset.recaptcha = "";
-    document.head.append(script);
-  }, [siteKey]);
+  useRecaptcha(siteKey);
 
   const fail = (text: string) => {
     setStatus("error");
@@ -182,7 +156,7 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
     for (const item of files) body.append("files", item.file, item.file.name);
 
     try {
-      if (siteKey) body.set("captcha", await captchaToken(siteKey));
+      if (siteKey) body.set("captcha", await captchaToken(siteKey, RECAPTCHA_ACTION));
     } catch {
       fail("The security check couldn't load. Check your connection, or turn off any content blocker for this page, then try again.");
       return;
@@ -316,19 +290,7 @@ export function MembershipForm({ siteKey, confirmLabel, fallbackEmail }: Members
           {status === "submitting" ? "Sending…" : "Send application"}
         </button>
         <FormStatus status={status} message={message} />
-        {siteKey ? (
-          <p className={styles.legal}>
-            This form is protected by reCAPTCHA, and the Google{" "}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
-              Privacy Policy
-            </a>{" "}
-            and{" "}
-            <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer">
-              Terms of Service
-            </a>{" "}
-            apply.
-          </p>
-        ) : null}
+        {siteKey ? <RecaptchaNotice className={styles.legal} /> : null}
       </div>
     </form>
   );

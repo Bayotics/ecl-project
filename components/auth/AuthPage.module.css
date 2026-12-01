@@ -15,3 +15,5 @@
 .links a { color: #173b31; text-underline-offset: .22rem; }
 .message { border-radius: .55rem; padding: .8rem .9rem; background: #e1ebe1; color: #164c31; line-height: 1.45; }
 .error { background: #f6e0db; color: #812a1a; }
+.legal { margin: 0; color: #52655e; font-size: .78rem; line-height: 1.5; }
+.legal a { color: inherit; text-underline-offset: .18rem; }

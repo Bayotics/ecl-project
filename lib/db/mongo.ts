@@ -14,7 +14,7 @@ import type { TableName, Tables, User } from "./types";
  * too, so references such as `event_id`, `album_id` and `category_id` stay plain strings.
  */
 type Collections = Tables & { users: User; auth_tokens: AuthToken };
-export type AuthToken = { id: string; user_id: string; purpose: "confirm" | "reset"; token_hash: string; expires_at: Date; created_at: Date };
+export type AuthToken = { id: string; user_id: string; purpose: "reset"; token_hash: string; expires_at: Date; created_at: Date };
 
 const globalMongo = globalThis as typeof globalThis & { __eclMongo?: Promise<Db> };
 

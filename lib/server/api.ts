@@ -4,6 +4,7 @@ import { currentUser, type SessionUser } from "@/lib/auth/session";
 import { database } from "@/lib/db/mongo";
 import { clientIp, isCrossSite, json, readJsonObject } from "./http";
 import { rateLimit } from "./rate-limit";
+import { isCaptchaConfigured, verifyCaptcha } from "./recaptcha";
 
 /** A failure the client may show as-is. */
 export class ApiError extends Error {
@@ -44,6 +45,14 @@ export async function handle(request: Request, guard: Guard, run: (context: Cont
     console.error(error);
     return json({ ok: false, error: "Something went wrong. Please try again." }, 500);
   }
+}
+
+/** reCAPTCHA v3 check for an account form (skipped only where no keys are set, as in local development). */
+export async function requireHuman(request: Request, data: Record<string, unknown>, action: string) {
+  if (!isCaptchaConfigured()) return;
+  const result = await verifyCaptcha(text(data.captcha, 4000), action, clientIp(request));
+  if (result === "unreachable") throw new ApiError("The security check couldn't be completed just now. Please try again in a moment.", 502);
+  if (result === "failed") throw new ApiError("The security check didn't let this through. Please try again.", 400);
 }
 
 export const text = (value: unknown, max = 500) => (typeof value === "string" ? value.trim().slice(0, max) : "");

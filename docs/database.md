@@ -34,7 +34,7 @@ Every document keeps a string `id` (also its `_id`). Indexes are created by `scr
 
 The browser never talks to the database. Everything goes through the site's API routes:
 
-- `/api/auth/*`: sign in, sign up, confirm email, forgot/reset password, sign out, current user
+- `/api/auth/*`: sign in, forgot/reset password, sign out, current user. There is no public sign-up: joining the club is by membership application (/join).
 - `/api/account/*`: the signed-in member's profile and RSVPs
 - `/api/admin/*`: dashboard records, counts and upload URLs (administrators only)
 

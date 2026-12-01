@@ -12,7 +12,7 @@ import { footerColumns, headerData, legalLinks } from "@/content/navigation";
 import type { publicNavigation } from "@/lib/db/content";
 import { settings as defaultSite } from "@/content/site";
 
-const PRIVATE_PREFIXES = ["/login", "/signup", "/forgot-password", "/reset-password", "/member", "/admin"];
+const PRIVATE_PREFIXES = ["/login", "/forgot-password", "/reset-password", "/member", "/admin"];
 
 export function SiteChrome({ children, navigation }: { children: ReactNode; navigation: Awaited<ReturnType<typeof publicNavigation>> | null }) {
   const site = navigation?.site ?? defaultSite;

@@ -3,8 +3,8 @@ import "server-only";
 /**
  * The website's emails, sent through Sendridge's REST API (POST https://api.sendridge.com/v1/emails/send).
  * Needs SENDRIDGE_API_KEY (an `sr_…` server key with the sendEmail permission) and EMAIL_FROM, an address
- * on ekoclublouisiana.org, the domain verified in the Sendridge dashboard. Account emails (confirm
- * address, reset password) come from EMAIL_FROM; other emails may name another address on that domain.
+ * on ekoclublouisiana.org, the domain verified in the Sendridge dashboard. Account emails (password
+ * reset links) come from EMAIL_FROM; other emails may name another address on that domain.
  */
 export const isEmailConfigured = () => Boolean(process.env.SENDRIDGE_API_KEY && process.env.EMAIL_FROM);
 
@@ -57,5 +57,5 @@ export async function sendridge(email: OutgoingEmail) {
   }
 }
 
-/** Account emails (confirm address, reset password) from EMAIL_FROM. */
+/** Account emails (password reset links) from EMAIL_FROM. */
 export const sendEmail = (to: string, subject: string, text: string) => sendridge({ to, subject, text });

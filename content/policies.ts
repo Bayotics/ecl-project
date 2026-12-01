@@ -76,7 +76,7 @@ export function privacySections(services: Services): PolicySection[] {
           {
             heading: "Spam protection",
             paragraphs: [
-              "The membership application form uses Google reCAPTCHA to check that applications are sent by a person and not an automated program. It loads only on the Join page. Google receives information about your device and how you use that page, under the Google Privacy Policy and Terms of Service.",
+              "The membership application, sign-in and forgot-password forms use Google reCAPTCHA to check that they are used by a person and not an automated program. It loads only on the Join, Sign in and Forgot password pages. Google receives information about your device and how you use those pages, under the Google Privacy Policy and Terms of Service.",
             ],
           },
         ]
@@ -117,7 +117,7 @@ export function cookieSections(services: Services): PolicySection[] {
           ? "When you choose to donate, you move to Stripe's secure checkout page, which sets the cookies it needs for payment and fraud prevention under Stripe's own cookie policy."
           : "Online donations are not currently enabled, so no payment provider is involved.",
         ...(services.captcha
-          ? ["The Join page loads Google reCAPTCHA to protect the membership application form from spam. Google may set the cookies it needs for this security check, under its own policies. It does not load on any other page."]
+          ? ["The Join, Sign in and Forgot password pages load Google reCAPTCHA to protect their forms from spam and automated sign-in attempts. Google may set the cookies it needs for this security check, under its own policies. It does not load on any other page."]
           : []),
         "Share links open the chosen site (for example Facebook or WhatsApp) only when you click them; nothing from those sites loads before then.",
       ],

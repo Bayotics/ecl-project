@@ -74,7 +74,7 @@ export const hashPassword = (password: string) => bcrypt.hash(password, 12);
 export const verifyPassword = (password: string, hash: string) => (hash ? bcrypt.compare(password, hash) : Promise.resolve(false));
 
 /** One-time link token: the raw value goes in the email, only its hash is stored. */
-export async function issueToken(userId: string, purpose: "confirm" | "reset", hours: number) {
+export async function issueToken(userId: string, purpose: "reset", hours: number) {
   const db = await database();
   if (!db) throw new Error("The database is not configured.");
   const raw = randomBytes(32).toString("base64url");
@@ -85,7 +85,7 @@ export async function issueToken(userId: string, purpose: "confirm" | "reset", h
 }
 
 /** Consumes a token; returns its user id when it is valid and unexpired. */
-export async function consumeToken(raw: string, purpose: "confirm" | "reset") {
+export async function consumeToken(raw: string, purpose: "reset") {
   const db = await database();
   if (!db || !raw) return null;
   const token = await collection(db, "auth_tokens").findOneAndDelete({ token_hash: hashToken(raw), purpose });
